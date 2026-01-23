@@ -1,4 +1,9 @@
+#👋 Hi, I’m Vaibhav
 
+• 👨‍💻 BTech Computer Engineering student passionate about building real-world projects
+• 📚 Learning MERN stack, DSA in Java, and modern web technologies
+• 🛠 Love creating clean, useful, and scalable digital solutions
+• 🚀 Focused on consistent growth, strong skills, and long-term impact in tech
 ## 🌐 Socials:
 [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:vaibhavrajale2005@gmail.com) 
 
