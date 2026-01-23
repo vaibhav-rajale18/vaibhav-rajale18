@@ -4,7 +4,8 @@
 • 📚 Learning MERN stack, DSA in Java, and modern web technologies  
 • 🛠 Love creating clean, useful, and scalable digital solutions  
 • 🚀 Focused on consistent growth, strong skills, and long-term impact in tech  
-
+ 
+![](https://komarev.com/ghpvc/?username=Ss2809&color=green)
 ## 🌐 Socials:
 [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:vaibhavrajale2005@gmail.com) 
 
