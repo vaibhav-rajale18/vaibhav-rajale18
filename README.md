@@ -3,7 +3,7 @@
 • 👨‍💻 BTech Computer Engineering student passionate about building real-world projects  
 • 📚 Learning MERN stack, DSA in Java, and modern web technologies  
 • 🛠 Love creating clean, useful, and scalable digital solutions  
-• 🚀 Focused on consistent growth, strong skills, and long-term impact in tech  
+• 🚀 Focused on consistent growth, strong skills, and long-term impact in tech   
  
 ![](https://komarev.com/ghpvc/?username=Ss2809&color=green)
 ## 🌐 Socials:
