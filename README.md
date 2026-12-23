@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,50:A78BFA,100:F472B6&height=230&section=header&text=VAIBHAV%20RAJALE&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=FULL-STACK%20%26%20AI%20BUILDER&descSize=20&descAlignY=58" width="100%" alt="Vaibhav Rajale, Full-Stack and AI Builder" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,50:A78BFA,100:F472B6&height=230&section=header&text=VAIBHAV%20RAJALE&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=FULL-STACK%20AND%20AI%20BUILDER&descSize=20&descAlignY=58" width="100%" alt="Vaibhav Rajale, Full-Stack and AI Builder" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=24&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=750&height=50&lines=VAIBHAV+RAJALE;FULL-STACK+%26+AI+BUILDER;BUILDING+MERN+%26+GENAI+%26+AGENTIC+AI;Java+DSA" alt="Typing animation" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=24&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=750&height=50&lines=VAIBHAV+RAJALE;FULL-STACK+%26+AI+BUILDER;BUILDING+MERN+%26+GENAI;DSA+IN+JAVA" alt="Typing animation" /></a>
 
 <p><strong>B.Tech Computer Engineering • Pune, India</strong></p>
 
@@ -154,7 +154,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&color=F472B6&width=500&height=45&repeat=false&lines=%F0%9F%93%8A+Activity+%26+Metrics" alt="Activity and Metrics" />
 
 <div align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=vaibhav-rajale18&bg_color=0B1026&color=A78BFA&line=22D3EE&point=F472B6&area=true&area_color=A78BFA&hide_border=true" width="100%" alt="Contribution Activity Graph" />
+<img src="https://ghchart.rshah.org/A78BFA/vaibhav-rajale18" width="100%" alt="Contribution calendar" />
 <br/>
 <img height="165" src="https://github-readme-stats.vercel.app/api?username=vaibhav-rajale18&show_icons=true&bg_color=0B1026&title_color=A78BFA&icon_color=22D3EE&text_color=C9D1D9&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub Stats" />
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vaibhav-rajale18&layout=compact&bg_color=0B1026&title_color=A78BFA&text_color=C9D1D9&hide_border=true" alt="Top Languages" />
