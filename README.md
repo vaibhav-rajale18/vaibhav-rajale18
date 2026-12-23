@@ -85,6 +85,26 @@
 </p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<h4>🔄 <a href="https://github.com/vaibhav-rajale18/BarterIT">BarterIT</a></h4>
+<p>Hyperlocal MERN marketplace supporting cash, barter, and hybrid (item + cash) trades with atomic MongoDB transactions, real-time Socket.IO trade rooms, and 6-digit handover OTP verification.</p>
+<p>
+<img src="https://img.shields.io/badge/MERN-0B1026?style=flat-square&logo=mongodb&logoColor=4EA94B" />
+<img src="https://img.shields.io/badge/Socket.io-0B1026?style=flat-square&logo=socket.io&logoColor=white" />
+<img src="https://img.shields.io/badge/TailwindCSS-0B1026?style=flat-square&logo=tailwind-css&logoColor=38B2AC" />
+</p>
+</td>
+<td width="50%" valign="top">
+<h4>🛠️ <a href="https://github.com/vaibhav-rajale18/fixflow">FixFlow</a></h4>
+<p>Full-stack MERN service booking and workflow management platform featuring role-based dashboards, atomic scheduling locks, real-time chat, and OTP-verified job starts.</p>
+<p>
+<img src="https://img.shields.io/badge/MERN-0B1026?style=flat-square&logo=mongodb&logoColor=4EA94B" />
+<img src="https://img.shields.io/badge/Socket.io-0B1026?style=flat-square&logo=socket.io&logoColor=white" />
+<img src="https://img.shields.io/badge/JavaScript-0B1026?style=flat-square&logo=javascript&logoColor=F7DF1E" />
+</p>
+</td>
+</tr>
 </table>
 
 <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&color=22D3EE&width=500&height=45&repeat=false&lines=%F0%9F%9B%A0%EF%B8%8F+Tech+Stack" alt="Tech Stack" />
