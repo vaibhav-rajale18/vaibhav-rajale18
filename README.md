@@ -90,7 +90,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&color=22D3EE&width=500&height=45&repeat=false&lines=%F0%9F%9B%A0%EF%B8%8F+Tech+Stack" alt="Tech Stack" />
 
 <p align="center">
-<img src="https://skillicons.dev/icons?i=python,java,js,c,cpp,html,react,redux,tailwind,vite,nodejs,express,fastapi,mongodb,mysql,supabase,firebase,aws,vercel,git,github,postman,npm,yarn,figma,unity,arduino&perline=9" alt="Tech stack icons" />
+<img src="./assets/stack.svg" width="100%" alt="My tech stack orbiting" />
 </p>
 
 <table>
