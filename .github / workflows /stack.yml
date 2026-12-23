@@ -1,0 +1,48 @@
+name: stack
+on:
+  push:
+    paths: [.github/workflows/stack.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw galaxy
+        run: |
+          python3 - <<'PY'
+          import base64, os, random, re, urllib.request
+          names = "python,java,js,c,cpp,html,react,redux,tailwind,vite,nodejs,express,fastapi,mongodb,mysql,supabase,firebase,aws,vercel,git,github,postman,npm,yarn,figma,unity,arduino".split(",")
+          def icon(n):
+              req = urllib.request.Request("https://skillicons.dev/icons?i=" + n, headers={"User-Agent": "Mozilla/5.0"})
+              return "data:image/svg+xml;base64," + base64.b64encode(urllib.request.urlopen(req, timeout=30).read()).decode()
+          body = ""
+          for _ in range(70):
+              body += f'<circle cx="{random.randint(10,840)}" cy="{random.randint(10,470)}" r="{random.choice([1,1.5])}" fill="#FFF"><animate attributeName="opacity" values="1;.1;1" dur="{random.uniform(2,5):.1f}s" repeatCount="indefinite"/></circle>'
+          start = 0
+          for count, rx, ry, dur, color in [(6,140,75,24,"#22D3EE"), (9,265,140,38,"#A78BFA"), (12,385,205,55,"#F472B6")]:
+              path = f"M{425+rx} 240A{rx} {ry} 0 1 1 {425-rx} 240A{rx} {ry} 0 1 1 {425+rx} 240"
+              body += f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity=".45" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>'
+              for i, n in enumerate(names[start:start+count]):
+                  body += f'<g><image href="{icon(n)}" x="-22" y="-22" width="44" height="44"/><animateMotion dur="{dur}s" begin="-{dur*i/count:.2f}s" repeatCount="indefinite" path="{path}"/></g>'
+              start += count
+          for delay in (0, 1, 2):
+              body += f'<circle cx="425" cy="240" r="40" fill="none" stroke="#A78BFA"><animate attributeName="r" values="40;80" dur="3s" begin="{delay}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" begin="{delay}s" repeatCount="indefinite"/></circle>'
+          body += '<circle cx="425" cy="240" r="44" fill="#5B21B6"/><text x="425" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#FFF">VR</text>'
+          os.makedirs("assets", exist_ok=True)
+          open("assets/stack.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 480" width="850" height="480"><rect width="850" height="480" rx="16" fill="#0D0B14"/>{body}</svg>')
+          readme = open("README.md", encoding="utf-8").read()
+          if "assets/stack.svg" not in readme:
+              img = '<img src="./assets/stack.svg" width="100%" alt="My tech stack orbiting" />'
+              readme, found = re.subn(r'<img[^>]*skillicons\.dev[^>]*>', img, readme)
+              if not found: readme += "\n" + img + "\n"
+              open("README.md", "w", encoding="utf-8").write(readme)
+          PY
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stack.svg README.md
+          git diff --cached --quiet || (git commit -m "Add tech galaxy" && git pull --rebase && git push)
