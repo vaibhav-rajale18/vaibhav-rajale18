@@ -154,7 +154,7 @@
 <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=26&color=F472B6&width=500&height=45&repeat=false&lines=%F0%9F%93%8A+Activity+%26+Metrics" alt="Activity and Metrics" />
 
 <div align="center">
-<img src="https://ghchart.rshah.org/A78BFA/vaibhav-rajale18" width="100%" alt="Contribution calendar" />
+<img src="./assets/dragon.svg" width="100%" alt="Dragon eating my contributions" />
 <br/>
 <img height="165" src="https://github-readme-stats.vercel.app/api?username=vaibhav-rajale18&show_icons=true&bg_color=0B1026&title_color=A78BFA&icon_color=22D3EE&text_color=C9D1D9&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub Stats" />
 <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vaibhav-rajale18&layout=compact&bg_color=0B1026&title_color=A78BFA&text_color=C9D1D9&hide_border=true" alt="Top Languages" />
