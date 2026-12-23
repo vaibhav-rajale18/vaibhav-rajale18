@@ -1,0 +1,89 @@
+name: dragon
+on:
+  push:
+    paths: [.github/workflows/dragon.yml]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dragon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw dragon
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          user = os.environ["GH_USER"]
+          q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{weekday contributionLevel}}}}}}"
+          req = urllib.request.Request("https://api.github.com/graphql",
+              json.dumps({"query": q, "variables": {"u": user}}).encode(),
+              {"Authorization": "bearer " + os.environ["GH_TOKEN"]})
+          weeks = json.load(urllib.request.urlopen(req))["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+          colors = {"NONE":"#1B2140","FIRST_QUARTILE":"#164E63","SECOND_QUARTILE":"#0E7490","THIRD_QUARTILE":"#22D3EE","FOURTH_QUARTILE":"#F472B6"}
+          S, X, Y, T = 16, 30, 50, 40
+          n = len(weeks)
+          W, H = n*S + 60, 7*S + 100
+          def center(c, r): return X + c*S + 6, Y + r*S + 6
+          pts, order = [], {}
+          for c in range(n):
+              for r in (range(7) if c % 2 == 0 else range(6, -1, -1)):
+                  x, y = center(c, r)
+                  order[(c, r)] = len(pts) * S
+                  pts.append((x, y))
+          x, y = pts[-1]
+          pts.append((x + 420, y))
+          length = (len(pts) - 2) * S + 420
+          path = "M" + " L".join(f"{a} {b}" for a, b in pts)
+          cells = ""
+          for c, week in enumerate(weeks):
+              for d in week["contributionDays"]:
+                  r, col = d["weekday"], colors[d["contributionLevel"]]
+                  x, y = center(c, r)
+                  anim = ""
+                  if col != colors["NONE"]:
+                      f = max(order[(c, r)] / length, 0.001)
+                      anim = f'<animate attributeName="fill" dur="{T}s" repeatCount="indefinite" calcMode="discrete" values="{col};{colors["NONE"]}" keyTimes="0;{f:.4f}"/>'
+                  cells += f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="3" fill="{col}">{anim}</rect>'
+          def move(lag, inner):
+              begin = -(T - lag * T / length) if lag else 0
+              return f'<g>{inner}<animateMotion dur="{T}s" begin="{begin:.3f}s" repeatCount="indefinite" rotate="auto" path="{path}"/></g>'
+          def wing(side):
+              return (f'<g transform="scale(1 {side})"><path d="M4 3 Q-2 24 -30 34 Q-22 22 -26 19 Q-16 18 -18 12 Q-8 12 -8 3Z" fill="#7C3AED" stroke="#F472B6" stroke-width="1.5">'
+                      '<animateTransform attributeName="transform" type="scale" values="1 1;1 .35;1 1" dur=".6s" repeatCount="indefinite"/></path></g>')
+          dragon = ""
+          N = 22
+          for i in range(N, 0, -1):
+              rad = 8.5 - i * 0.29
+              part = f'<circle r="{rad:.1f}" fill="{"#8B5CF6" if i % 2 else "#A78BFA"}"/><path d="M-3 0L2 -3L2 3Z" fill="#F472B6"/>'
+              if i == N: part += '<path d="M0 0L-12 -7L-8 0L-12 7Z" fill="#F472B6"/>'
+              if i == 5: part = wing(1) + wing(-1) + part
+              dragon += move(i * 7, part)
+          flame = ('<path d="M14 0Q28 -11 46 0Q28 11 14 0Z" fill="#FB923C"><animate attributeName="opacity" values="0;1;.4;1;0;0;0" dur="2s" repeatCount="indefinite"/></path>'
+                   '<path d="M14 0Q24 -5 34 0Q24 5 14 0Z" fill="#FDE047"><animate attributeName="opacity" values="0;1;.6;1;0;0;0" dur="2s" repeatCount="indefinite"/></path>')
+          head = ('<path d="M-6 -7L-18 -15L-8 -2ZM-6 7L-18 15L-8 2Z" fill="#FDE047"/>'
+                  '<path d="M-9 -9Q4 -12 16 -4L8 0L16 4Q4 12 -9 9Z" fill="#A78BFA" stroke="#F472B6"/>'
+                  '<circle cx="2" cy="-5" r="2.5" fill="#FDE047"/><circle cx="2" cy="5" r="2.5" fill="#FDE047"/>')
+          dragon += move(0, flame + head)
+          svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+                 f'<rect width="{W}" height="{H}" rx="14" fill="#0B1026"/>{cells}{dragon}</svg>')
+          os.makedirs("assets", exist_ok=True)
+          open("assets/dragon.svg", "w").write(svg)
+          readme = open("README.md", encoding="utf-8").read()
+          if "assets/dragon.svg" not in readme:
+              img = '<img src="./assets/dragon.svg" width="100%" alt="Dragon eating my contributions" />'
+              readme, count = re.subn(r'<img[^>]*ghchart\.rshah\.org[^>]*>', img, readme)
+              if not count: readme += "\n" + img + "\n"
+              open("README.md", "w", encoding="utf-8").write(readme)
+          PY
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/dragon.svg README.md
+          git diff --cached --quiet || (git commit -m "Update dragon" && git push)
